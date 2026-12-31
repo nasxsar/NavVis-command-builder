@@ -2,283 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NavVis post-processing command builder</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SiteMaker Argument Builder</title>
 <style>
-:root{--bg:#eef1f2;--ink:#14232b;--mute:#5b6b73;--line:#cdd6da;--acc:#0e5a66;--field:#fff;--term:#10232a;--termink:#e6f1f3;--stake:#f2b705;--warn:#9a5b00;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--ink:#e3edf0;--mute:#8fa3ab;--line:#26373f;--acc:#5cc3d1;--field:#16262d;--term:#081317;--termink:#e6f1f3;--warn:#f0b64a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a1f;--ink:#e3edf0;--mute:#8fa3ab;--line:#26373f;--acc:#5cc3d1;--field:#16262d;--term:#081317;--termink:#e6f1f3;--warn:#f0b64a;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:28px;grid-template-columns:1fr}
-@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 420px;align-items:start}.out{position:sticky;top:16px;grid-column:2;grid-row:2}.form{grid-column:1;grid-row:2}header{grid-column:1/-1}}
-h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
-header p{margin:0;color:var(--mute);max-width:62ch}
-h2{font-size:1rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
-h2:first-child{margin-top:0}
-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:3px}
-.h{color:var(--mute);font-size:.84rem;margin:3px 0 0}
-.f{margin-bottom:14px}
-.f[data-off="1"]{opacity:.45}
-input[type=text],select,textarea{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font:inherit;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88rem}
-textarea{min-height:84px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chk{display:flex;gap:10px;align-items:flex-start}
-.chk input{margin-top:5px;width:16px;height:16px;accent-color:var(--acc);flex:none}
-.chk label{margin:0;font-weight:400}
-.fmts{display:flex;flex-wrap:wrap;gap:6px 16px}
-.fmts .chk{align-items:center}.fmts .chk input{margin:0}
-.out{background:var(--term);color:var(--termink);border-left:6px solid var(--stake);border-radius:4px;padding:16px}
-.out h2{border-color:#2c4650;color:var(--termink);margin-top:0}
-pre{margin:0;white-space:pre-wrap;word-break:break-all;font:500 .85rem/1.55 "IBM Plex Mono",ui-monospace,monospace;min-height:5em}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-button{font:inherit;font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:4px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p{color:#06242a}}
-button.s{background:transparent;color:var(--acc)}
-.out button.s{color:var(--termink);border-color:#4c6670}
-.opts{margin-top:14px;display:grid;gap:6px;font-size:.88rem}
-.opts .chk label{font-size:.86rem}
-#warn{margin:12px 0 0;padding:0;list-style:none;color:#f5c35c;font-size:.86rem}
-#warn li{margin-top:4px}
-.pre{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-bottom:12px}
-.pre select{min-width:0}
-.pre button{padding:6px 10px}
-.pn{display:flex;gap:6px;margin-bottom:12px}
-.pn input{flex:1}
-.scn{display:flex;flex-wrap:wrap;gap:8px}
-section{margin-top:26px}
-.sum{margin:0 0 12px;font-size:.9rem;opacity:.85}
-#sugb{text-align:left;word-break:break-all}
+:root{--ink:#182a35;--muted:#62727d;--line:#dce4e8;--page:#f4f7f8;--white:#fff;--green:#126450;--green-dark:#0a4b3c;--green-pale:#e8f3ef;--navy:#102c35;--warning:#9b5c0d;--warn-bg:#fff6e3;--danger:#b42318;--danger-bg:#fff1f0;--radius:16px;--shadow:0 8px 28px rgba(20,48,58,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #69b6a1;outline-offset:3px}a{color:var(--green-dark);text-underline-offset:3px}a:hover{color:var(--green)}
+header{background:var(--navy);color:#fff}.header-inner{max-width:1420px;margin:auto;padding:20px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}.identity{display:flex;align-items:center;gap:13px}.mark{width:40px;height:40px;display:grid;place-content:center;border:1px solid #71958e;border-radius:11px;color:#a9e2ce;font:700 21px/1 monospace}.identity strong{display:block;font-size:17px;letter-spacing:-.3px}.identity small{display:block;color:#b2c5c7;font-size:12px}.doc-link{color:#d7e7df;text-decoration:none;display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;white-space:nowrap}.doc-link:hover{color:white}
+.container{max-width:1420px;margin:0 auto;padding:34px 34px 60px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}.hero h1{font-size:clamp(27px,3vw,39px);letter-spacing:-1.5px;line-height:1.13;margin:0 0 8px;font-weight:750}.hero p{margin:0;color:var(--muted);font-size:15px}.reset{background:transparent;border:1px solid #cdd9dd;color:#334650;border-radius:9px;padding:10px 15px;white-space:nowrap;font-weight:650}.reset:hover{background:white}.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,385px);gap:22px;align-items:start}.settings{display:grid;grid-template-columns:196px minmax(0,1fr);background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-height:620px}.sidebar{background:#f9fbfb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:5px}.nav-title{padding:4px 10px 10px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}.nav-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;border:1px solid transparent;border-radius:9px;padding:11px 10px;background:transparent;text-align:left;color:#43545c;font-weight:650;line-height:1.2}.nav-btn:hover{background:#eff4f3}.nav-btn[aria-selected=true]{background:var(--green-pale);border-color:#c9e4d9;color:var(--green-dark)}.nav-count{min-width:23px;height:23px;border-radius:50%;background:#edf1f1;color:#67757c;display:grid;place-items:center;font-size:11px;font-weight:750}.nav-btn[aria-selected=true] .nav-count,.nav-count.active{background:#cfe6db;color:var(--green-dark)}.sidebar-end{margin-top:auto;padding:14px 10px 5px;color:var(--muted);font-size:12px}.panel{padding:26px 28px;min-width:0}.panel h2{font-size:24px;letter-spacing:-.6px;line-height:1.2;margin:0 0 6px}.section-description{margin:0 0 22px;color:var(--muted);font-size:14px}.fields{display:flex;flex-direction:column;gap:0}.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(136px,205px);gap:18px;align-items:start;border-bottom:1px solid #e8edef;padding:17px 0}.field:first-child{padding-top:0}.field:last-child{border-bottom:0;padding-bottom:0}.field.stacked{grid-template-columns:1fr;gap:10px}.field.toggle-field{grid-template-columns:minmax(0,1fr) 46px;align-items:center}.field .field-label{font-weight:700;display:block;color:#21323a;font-size:14px;line-height:1.4}.flag{display:block;font:11.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#56746c;overflow-wrap:anywhere;margin:3px 0}.description{font-size:12.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}.hint{font-size:11.5px;color:var(--muted);margin-top:5px}.control{min-width:0}input[type=number],input[type=text],input[type=search],select,textarea{width:100%;min-height:42px;border:1px solid #ced9de;border-radius:8px;padding:9px 11px;background:white;color:var(--ink);transition:.15s;border-color:var(--line)}input:focus,select:focus,textarea:focus{border-color:#6dab9b}input::placeholder,textarea::placeholder{color:#94a1a7}input:disabled,select:disabled,textarea:disabled{background:#f1f4f4;color:#89979d;cursor:not-allowed}.disabled-field{opacity:.58}.error{color:var(--danger);font-size:12px;margin-top:6px;display:none}.error:not(:empty){display:block}.invalid input,.invalid select,.invalid textarea{border-color:var(--danger)}.switch{position:relative;width:44px;height:26px;display:inline-flex;vertical-align:middle;cursor:pointer}.switch input{position:absolute;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.track{position:absolute;inset:0;background:#cbd5da;border-radius:99px;pointer-events:none;transition:.2s}.track:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 3px #44525a33;transition:.2s}.switch input:checked+.track{background:var(--green)}.switch input:checked+.track:after{transform:translateX(18px)}.switch input:focus-visible+.track{outline:3px solid #69b6a1;outline-offset:3px}.switch input:disabled{cursor:not-allowed}.formats{display:flex;flex-wrap:wrap;gap:7px}.check-chip{position:relative;display:flex;align-items:center;cursor:pointer}.check-chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.check-chip span{border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;color:#465861;background:#fff}.check-chip input:checked+span{border-color:#82b6a5;background:var(--green-pale);color:var(--green-dark)}.check-chip input:focus-visible+span{outline:3px solid #69b6a1;outline-offset:2px}.notice{background:var(--warn-bg);border:1px solid #f1d69b;color:#80510d;border-radius:9px;padding:10px 12px;font-size:12px;margin-top:12px;line-height:1.5}.notice strong{color:#784200}
+.output{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px}.output-card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:21px}.output-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.output-top h2{font-size:19px;letter-spacing:-.4px;margin:0}.count-tag{flex-shrink:0;background:var(--green-pale);color:var(--green-dark);border-radius:99px;font-size:12px;font-weight:700;padding:5px 10px}.segments{display:flex;gap:3px;background:#edf2f3;border-radius:9px;padding:4px;margin-bottom:15px}.segments button{flex:1;border:0;border-radius:6px;background:none;color:#50616b;font-weight:650;padding:8px 7px;font-size:13px}.segments button[aria-pressed=true]{background:white;color:var(--green-dark);box-shadow:0 1px 4px #233a4420}.command-wrap{background:#102d36;color:#d5efe6;border-radius:11px;padding:14px;min-height:129px;overflow:hidden}.command-head{display:flex;justify-content:space-between;gap:8px;color:#a9c8c3;font-size:11px;font-weight:650;margin-bottom:12px}.command-wrap pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;user-select:all;min-height:74px;max-height:250px;overflow:auto}.command-wrap pre.empty{color:#9bb9b6;font-style:italic;font-family:inherit;font-size:13px;user-select:auto}.copy{background:var(--green);color:white;font-weight:700;border:0;border-radius:9px;width:100%;padding:12px;margin:12px 0 0;transition:.15s}.copy:hover:not(:disabled){background:var(--green-dark)}.copy-status{min-height:18px;text-align:center;font-size:12px;margin:6px 0 0;color:var(--green-dark)}.errors{background:var(--danger-bg);border:1px solid #f0c9c5;color:var(--danger);padding:9px 12px;border-radius:8px;font-size:12px;margin:11px 0 0}.errors ul{padding-left:17px;margin:2px 0}.active-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 8px;border-top:1px solid var(--line);margin:10px 0 0}.active-heading strong{font-size:13px}.active-list{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto}.active-item{background:#f1f5f4;color:#36564e;border:1px solid #dce8e4;border-radius:6px;display:flex;align-items:center;gap:5px;padding:4px 6px 4px 8px;max-width:100%;font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}.active-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}.active-item button{flex-shrink:0;font:16px/1 sans-serif;background:transparent;border:0;color:#769087;min-width:22px;min-height:22px;padding:1px 3px;border-radius:4px}.active-item button:hover{background:#dce8e4;color:#1c3c32}.active-placeholder{color:var(--muted);font-size:12px}.instructions{padding:16px 18px;border:1px solid #dce5e6;background:#edf3f2;border-radius:12px;font-size:13px;color:#4a6364}.instructions strong{color:#264d46;display:block;margin-bottom:5px}.instructions p{margin:0}.instructions small{display:block;margin-top:9px;color:var(--muted);line-height:1.4}.terminal-inputs{margin:0 0 14px;display:flex;flex-direction:column;gap:9px}.terminal-inputs label{font-size:12px;font-weight:650;display:block;margin-bottom:3px}.terminal-inputs textarea{min-height:66px;resize:vertical;font:12px/1.5 ui-monospace,monospace}.terminal-inputs input{font:12px/1.5 ui-monospace,monospace}.terminal-inputs .hint{margin-top:0}.terminal-inputs[hidden],.errors[hidden],.notice[hidden]{display:none}.footer{font-size:12px;color:#70818a;display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;margin:21px 0 0}.footer a{color:#526f66}.search-tools{margin:0 0 22px;display:flex;align-items:center;gap:10px}.search-tools input{flex:1;min-width:0}.search-tools .hint{white-space:nowrap;margin:0}.all-section{margin:0 0 28px;padding-bottom:27px;border-bottom:1px solid var(--line)}.all-section:last-child{margin-bottom:0;border-bottom:0;padding-bottom:0}.all-section h3{font-size:19px;letter-spacing:-.35px;margin:0 0 5px;line-height:1.3}.all-section .section-description{font-size:13px;margin:0 0 17px}.all-section[hidden],.field[hidden],.terminal-paths[hidden],.alias-picker[hidden],.reference-card[hidden],.search-empty[hidden]{display:none}.alias-picker{grid-column:1/-1;margin-top:0}.alias-picker label{font-size:12px;font-weight:650;display:block;margin-bottom:4px}.alias-picker select{max-width:290px;min-height:36px;font-size:12px}.terminal-paths{display:flex;flex-direction:column;gap:9px}.reference-card{padding:13px 14px;background:#f3f7f6;border:1px solid var(--line);border-radius:9px;margin-top:16px;font-size:12px;color:var(--muted)}.reference-card strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}.reference-card code{font:11.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--green-dark);display:block}.reference-card button{margin:9px 0 0;background:white;color:var(--green-dark);border:1px solid #c7ddd4;border-radius:7px;font-size:12px;font-weight:650;padding:7px 10px}.search-empty{color:var(--muted);padding:20px 0}.nav-btn:first-of-type{border-bottom:1px solid var(--line);margin-bottom:6px}.mobile-copy{display:none}.mobile-copy button{width:auto;margin:0;white-space:nowrap}
+@media(max-width:1120px){.settings{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:12px;gap:6px}.nav-title,.sidebar-end{display:none}.nav-btn{min-height:42px;padding:9px}.panel{padding:24px}.shell{grid-template-columns:minmax(0,1fr) 340px}.field{grid-template-columns:minmax(0,1fr) minmax(125px,180px);gap:14px}}
+@media(max-width:780px){.header-inner{padding:17px 18px}.container{padding:25px 18px 90px}.hero{align-items:flex-start;margin-bottom:19px}.hero h1{font-size:29px}.hero p{font-size:13px}.reset{padding:9px 10px;font-size:12px}.shell{grid-template-columns:1fr;gap:16px}.settings{min-height:0}.output{position:static}.panel{padding:22px 19px}.output-card{padding:20px}.mobile-copy{position:fixed;display:flex;align-items:center;justify-content:space-between;gap:15px;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -4px 20px #203a4514}.mobile-copy span{font-weight:650}.mobile-copy .copy{padding:11px 16px;width:auto}.footer{margin-bottom:10px}}
+@media(max-width:445px){.identity strong{font-size:15px}.identity small{font-size:10px}.mark{width:34px;height:34px;font-size:18px}.doc-link{font-size:12px}.hero{gap:10px}.hero h1{font-size:26px}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-btn{font-size:12px}.panel h2{font-size:22px}.field{grid-template-columns:1fr;gap:9px;padding:15px 0}.field.toggle-field{grid-template-columns:minmax(0,1fr) 46px;gap:15px}.output-card{padding:17px}.field .field-label{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>NavVis post-processing command builder</h1>
-<p>Set the options you need and copy the finished <code>navvis-postprocessing</code> command. Only values that differ from NavVis’s defaults are written, unless you ask for them all.</p>
-</header>
-
-<main class="form" id="form">
-<h2>Start from a scenario</h2>
-<div class="scn" id="scbtn"></div>
-<p class="h">A scenario fills in the options below. You can still change anything afterwards.</p>
-<h2>Paths</h2>
-<div class="f"><label for="inp">Recorded datasets (one per line)</label>
-<textarea id="inp" placeholder="D:\Projects\Site\datasets_rec\2026-10-20_09.15.02&#10;D:\Projects\Site\datasets_rec\*" spellcheck="false"></textarea>
-<p class="h">Wildcards work. Spaces and special characters are quoted for you. Paths pasted with “Copy as path” are cleaned up.</p><p class="h" id="cnote"></p></div>
-<div class="f"><label for="proc">Output folder (<code>--proc-base-dir</code>)</label>
-<input type="text" id="proc" placeholder="D:\Projects\Site\datasets_proc" spellcheck="false"></div>
-<div class="f" id="sug" hidden><button class="s" type="button" id="sugb"></button></div>
-<div class="f"><label for="scn">Scanner</label><select id="scn"><option value="">Not sure / any</option><option value="vlx">NavVis VLX</option><option value="mlx">NavVis MLX</option><option value="m6">NavVis M6</option></select><p class="h">Greys out options that don’t apply to this scanner.</p></div>
-<div id="dyn"></div>
-</main>
-
-<aside class="out">
-<h2>Command</h2>
-<p class="sum" id="sum"></p>
-<pre id="out"></pre>
-<ul id="warn" aria-live="polite"></ul>
-<div class="row"><button class="p" id="copy">Copy command</button><button class="s" id="reset">Reset all</button></div>
-<div class="opts">
-<div class="chk"><input type="checkbox" id="ml" checked><label for="ml">Break the command over several lines</label></div>
-<div class="chk"><input type="checkbox" id="defs"><label for="defs">Write default values explicitly</label></div>
+<header><div class="header-inner"><div class="identity"><div class="mark" aria-hidden="true">&gt;_</div><div><strong>SiteMaker Argument Builder</strong><small>NavVis post-processing utility</small></div></div><a class="doc-link" href="https://knowledge.navvis.com/docs/custom-arguments" target="_blank" rel="noopener">Official documentation ↗</a></div></header>
+<main class="container">
+<div class="hero"><div><h1>Configure your processing</h1><p>Choose only the settings you want to override. The argument string updates as you go.</p></div><button type="button" class="reset" id="reset">Reset all</button></div>
+<div class="shell">
+<section class="settings" aria-label="Processing settings">
+<nav class="sidebar" role="tablist" aria-label="Argument categories" id="tabs"><div class="nav-title">Settings</div><div class="sidebar-end">Only selected options are included. Unset values use SiteMaker’s settings.</div></nav>
+<div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+</section>
+<aside class="output" aria-label="Generated arguments">
+<div class="output-card" id="output-card">
+<div class="output-top"><h2>Generated output</h2><div class="count-tag" id="count">0 arguments</div></div>
+<div class="segments" aria-label="Output mode"><button type="button" id="mode-site" aria-pressed="true">SiteMaker</button><button type="button" id="mode-cli" aria-pressed="false">Terminal</button></div>
+<div class="terminal-inputs" id="terminal-inputs" hidden>
+<div><label for="terminal-action">Terminal action</label><select id="terminal-action"><option value="process">Process dataset(s)</option><option value="--help">Show help (--help)</option><option value="-h">Show help (-h)</option></select></div>
+<div id="terminal-paths" class="terminal-paths">
+<div><label for="outdir">Output base directory · --proc-base-dir</label><input id="outdir" type="text" spellcheck="false" placeholder="/data/Project/datasets_proc"></div>
+<div><label for="datasets">Input dataset(s)</label><textarea id="datasets" spellcheck="false" placeholder="/data/Project/datasets_rec/*"></textarea><div class="hint">Use one dataset path or wildcard expression per line.</div></div>
 </div>
-<h2 style="margin-top:22px">Saved setups</h2>
-<div class="pre"><select id="plist" aria-label="Saved setups"></select><button class="s" id="pload">Load</button><button class="s" id="pdel">Delete</button></div>
-<div class="pn"><input type="text" id="pname" placeholder="Name for this setup" aria-label="Setup name"><button class="s" id="psave">Save</button></div>
+</div>
+<div class="command-wrap"><div class="command-head"><span id="command-label">CUSTOM ARGUMENTS</span><span id="command-state">Ready to configure</span></div><pre id="command" class="empty" aria-live="polite">Select an option to build your arguments.</pre></div>
+<div class="errors" id="errors" hidden role="alert"></div>
+<button type="button" class="copy" id="copy" disabled>Copy arguments</button><div id="copy-status" class="copy-status" role="status"></div>
+<div class="active-heading"><strong>Selected options</strong></div><div class="active-list" id="active-list"><span class="active-placeholder">No overrides selected.</span></div>
+</div>
+<div class="instructions" id="instructions"><strong>How to use</strong><p>In SiteMaker, open <b>Settings → Advanced Settings → Custom arguments (advanced)</b>. Paste the generated arguments and press Enter.</p><small>Custom arguments take precedence over conflicting checkbox settings.</small></div>
 </aside>
 </div>
-
+<div class="footer"><span>Reference: NavVis custom arguments · v6.0.14 (2026)</span><span>Independent utility · <a href="https://knowledge.navvis.com/docs/custom-arguments" target="_blank" rel="noopener">Source &amp; compatibility</a></span></div>
+</main>
+<div class="mobile-copy"><span id="mobile-count">0 arguments</span><button class="copy" type="button" id="mobile-copy" disabled>Copy arguments</button></div>
 <script>
-const $=id=>document.getElementById(id);
-const FM=['e57','pts','ptx','pcd','xyz','las','ply'];
-const S=[
-{k:'start-time',g:'Time range',t:'text',l:'Start time',h:'Seconds from the start of the dataset, or an absolute Unix timestamp.'},
-{k:'stop-time',g:'Time range',t:'text',l:'Stop time',h:'Same format as the start time.'},
-{k:'use-anchors',g:'SLAM',t:'bool',l:'Use anchor poses',h:'Uses the anchors stored in the dataset, or the file below.'},
-{k:'anchor-poses',g:'SLAM',t:'path',l:'Anchor poses file',h:'A .txt or .csv file, applied to all datasets.',dep:['use-anchors',1]},
-{k:'no-auto-transform',g:'SLAM',t:'bool',l:'Do not transform into the control point system',h:'Only has an effect with anchor poses.',dep:['use-anchors',1]},
-{k:'no-loop-closures',g:'SLAM',t:'bool',l:'Skip loop closures in the final optimization'},
-{k:'res',g:'Point cloud',t:'text',l:'Resolution (m)',def:'0.01',list:['0.005','0.01','0.02','0.05','0.1','0.2'],h:'Between 0.005 and 0.2.'},
-{k:'preset',g:'Point cloud',t:'sel',l:'Preset',def:'standard',o:['standard','outdoors','high-confidence'],h:'VLX and MLX only. Outdoors reaches further; high-confidence keeps only well-scanned areas.'},
-{k:'dynamic-objects-filter-mode',g:'Point cloud',t:'sel',l:'Dynamic object filter',def:'balanced',o:['disabled','balanced','aggressive']},
-{k:'max-laser-range',g:'Point cloud',t:'text',l:'Maximum laser range (m)',def:'30.0'},
-{k:'min-laser-range',g:'Point cloud',t:'text',l:'Minimum laser range (m)'},
-{k:'cloud-mode',g:'Point cloud',t:'sel',l:'Cloud filtering mode',def:'sharp-edges',o:['sharp-edges','balanced','smooth-surfaces'],h:'M6 datasets only.'},
-{k:'store-raw-cloud',g:'Point cloud',t:'bool',l:'Store the raw point cloud next to the filtered one'},
-{k:'cloud-format',g:'Point cloud',t:'multi',l:'Output formats',def:['ply'],h:'Written last in the command so it does not swallow the dataset paths.'},
-{k:'no-color-cloud',g:'Coloring',t:'bool',l:'Do not color the cloud from images',h:'The cloud keeps lidar intensity instead of RGB.'},
-{k:'coloring-output-type',g:'Coloring',t:'sel',l:'Color output type',def:'rgbi',o:['rgbi','rgb'],dep:['no-color-cloud',0]},
-{k:'coloring-max-view-distance',g:'Coloring',t:'text',l:'Max point-to-camera distance (m)',def:'35.0',dep:['no-color-cloud',0]},
-{k:'no-pano',g:'Panoramas',t:'bool',l:'Do not render panoramic images'},
-{k:'mask-pano',g:'Panoramas',t:'path',l:'Operator mask file',dep:['no-pano',0]},
-{k:'no-pano-floor-filling',g:'Panoramas',t:'bool',l:'Disable panorama floor filling',dep:['no-pano',0]},
-{k:'num-threads-panos',g:'Panoramas',t:'text',l:'Panoramas rendered in parallel',h:'Whole number, 1 or more. Limited by CPU threads and free RAM.',dep:['no-pano',0]},
-{k:'image-preset',g:'Images',t:'sel',l:'Image preset',def:'high-quality',o:['high-quality','fast','plain']},
-{k:'force',g:'Other',t:'bool',l:'Overwrite existing output (<code>--force</code>)'},
-{k:'no-color',g:'Other',t:'bool',l:'Plain terminal text (<code>--no-color</code>)'}
+'use strict';
+const groups = [
+ {id:'dataset',title:'Dataset & time',desc:'Trim recorded data to a specific portion of the scan.',fields:[
+  {id:'start-time',label:'Start time',type:'number',placeholder:'e.g. 240',min:0,unit:'Seconds',desc:'Starting point, in seconds from scan start or as a Unix timestamp.'},
+  {id:'stop-time',label:'Stop time',type:'number',placeholder:'e.g. 1250',min:0,unit:'Seconds',desc:'Ending point, in seconds from scan start or as a Unix timestamp.'}
+ ]},
+ {id:'cloud',title:'Point cloud',desc:'Choose the cloud resolution, filtering behavior, and export formats.',fields:[
+  {id:'res',label:'Spatial resolution',type:'number',min:0.005,max:0.2,placeholder:'e.g. 0.01',unit:'Metres · Default: 0.01',desc:'Point spacing in metres. Documented range: 0.005–0.2 m.'},
+  {id:'preset',label:'Point cloud preset',type:'select',options:[['standard','Standard'],['outdoors','Outdoors'],['high-confidence','High confidence']],desc:'VLX / MLX only. Outdoors captures more sparse areas; high confidence retains better-scanned regions.'},
+  {id:'dynamic-objects-filter-mode',label:'Dynamic object filtering',type:'select',options:[['disabled','Disabled'],['balanced','Balanced'],['aggressive','Aggressive']],desc:'Filtering intensity for moving objects. Default: balanced.'},
+  {id:'min-laser-range',label:'Minimum laser range',type:'number',min:0,placeholder:'e.g. 0.5',unit:'Metres',desc:'Minimum distance included in point cloud generation.'},
+  {id:'max-laser-range',label:'Maximum laser range',type:'number',min:0,placeholder:'e.g. 30',unit:'Metres · Default: 30',desc:'Maximum distance included in point cloud generation.'},
+  {id:'cloud-format',label:'Cloud output formats',type:'multi',options:['e57','pts','ptx','pcd','xyz','las','ply'],desc:'Choose one or several export formats. Default: PLY.'},
+  {id:'cloud-mode',label:'Point cloud filtering mode',type:'select',options:[['sharp-edges','Sharp edges'],['balanced','Balanced'],['smooth-surfaces','Smooth surfaces']],desc:'M6 datasets only. Default: sharp edges.'},
+  {id:'store-raw-cloud',label:'Store raw point cloud',type:'toggle',desc:'Export the raw cloud alongside the filtered cloud.'}
+ ]},
+ {id:'slam',title:'SLAM & anchors',desc:'Set alignment behavior and control-point usage.',fields:[
+  {id:'use-anchors',label:'Use anchor poses',type:'toggle',desc:'Use dataset anchor poses, or an external anchor pose file.'},
+  {id:'anchor-poses',label:'Anchor poses file',type:'text',placeholder:'/path/to/anchor_poses.txt',depends:'use-anchors',desc:'Optional TXT or CSV path, applied to all datasets. Requires Use anchor poses.'},
+  {id:'no-auto-transform',label:'Disable automatic transformation',type:'toggle',depends:'use-anchors',desc:'Keep from automatically transforming into the control point coordinate system.'},
+  {id:'no-loop-closures',label:'Disable loop closures',type:'toggle',desc:'Exclude loop closures from final SLAM optimization.'}
+ ]},
+ {id:'color',title:'Cloud coloring',desc:'Control how image colors and LiDAR intensities are stored.',fields:[
+  {id:'no-color-cloud',label:'Disable point cloud colorization',type:'toggle',desc:'Generate intensity-based rather than RGB-colored cloud output.'},
+  {id:'coloring-output-type',label:'Color data output',type:'select',negate:'no-color-cloud',options:[['rgbi','RGB + intensity (RGBI)'],['rgb','RGB only']],desc:'Choose whether to retain laser intensity values. Default: RGBI.'},
+  {id:'coloring-max-view-distance',label:'Maximum coloring distance',type:'number',min:0,placeholder:'e.g. 35',unit:'Metres · Default: 35',negate:'no-color-cloud',desc:'Limit camera-to-point distance used for colorization.'}
+ ]},
+ {id:'images',title:'Panoramas & images',desc:'Configure panorama rendering and source image processing.',fields:[
+  {id:'no-pano',label:'Skip panoramas',type:'toggle',desc:'Disable panorama rendering.'},
+  {id:'mask-pano',label:'Operator mask',type:'text',placeholder:'/path/to/operator_mask',negate:'no-pano',desc:'Optional custom mask path. If unspecified, an automatic mask is used.'},
+  {id:'no-pano-floor-filling',label:'Disable floor filling',type:'toggle',negate:'no-pano',desc:'Leave panorama floor regions unfilled.'},
+  {id:'num-threads-panos',label:'Parallel panoramas',type:'number',min:1,integer:true,placeholder:'e.g. 4',unit:'Positive whole number',negate:'no-pano',desc:'Number of panoramas rendered concurrently; limited by CPU threads and memory.'},
+  {id:'image-preset',label:'Image enhancement',type:'select',options:[['high-quality','High quality'],['fast','Fast'],['plain','Plain']],desc:'Balance processing time and image quality. High quality is the default.'}
+ ]},
+ {id:'advanced',title:'Advanced',desc:'Additional processing and terminal behavior.',fields:[
+  {id:'no-terminal-text-color',label:'Disable terminal text colors',type:'toggle',desc:'Use plain terminal output without color formatting.',aliases:[['--no-terminal-text-color','--no-terminal-text-color'],['--no-color','--no-color (alias)']]},
+  {id:'force',label:'Force overwrite',type:'toggle',desc:'Reprocess and overwrite existing output files and directories. Legacy force flags now do the same thing.',caution:true,aliases:[['--force','--force (recommended)'],['-f','-f (short alias)'],['--force-trajectories','--force-trajectories (deprecated)'],['--force-cloud','--force-cloud (deprecated)'],['--force-color-cloud','--force-color-cloud (deprecated)'],['--force-pano','--force-pano (deprecated)']]}
+ ]}
 ];
-S.find(s=>s.k==='preset').sc=['vlx','mlx'];
-S.find(s=>s.k==='cloud-mode').sc=['m6'];
-(function render(){
- let g='',h='';
- for(const s of S){
-  if(s.g!==g){if(g)h+='</section>';g=s.g;h+='<section><h2>'+g+'</h2>'}
-  const id='o_'+s.k;let c='';
-  if(s.t==='bool')c='<div class="chk"><input type="checkbox" id="'+id+'"><label for="'+id+'">'+s.l+'</label></div>';
-  else{
-   c='<label for="'+id+'">'+s.l+'</label>';
-   if(s.t==='sel')c+='<select id="'+id+'"><option value="">Default ('+s.def+')</option>'+s.o.map(o=>'<option>'+o+'</option>').join('')+'</select>';
-   else if(s.t==='multi')c+='<div class="fmts" id="'+id+'">'+FM.map(f=>'<div class="chk"><input type="checkbox" data-f="'+f+'" id="'+id+'_'+f+'"'+(f==='ply'?' checked':'')+'><label for="'+id+'_'+f+'">'+f+'</label></div>').join('')+'</div>';
-   else c+='<input type="text" id="'+id+'" spellcheck="false"'+(s.list?' list="l_'+s.k+'"':'')+(s.def?' placeholder="'+s.def+'"':'')+'>'+(s.list?'<datalist id="l_'+s.k+'">'+s.list.map(v=>'<option value="'+v+'">').join('')+'</datalist>':'');
-  }
-  if(s.h)c+='<p class="h">'+s.h+'</p>';
-  h+='<div class="f" id="f_'+s.k+'">'+c+'</div>';
- }
- $('dyn').innerHTML=h+'</section>';
-})();
-
-function val(s){
- const e=$('o_'+s.k);
- if(s.t==='bool')return e.checked;
- if(s.t==='multi')return [...e.querySelectorAll('input:checked')].map(i=>i.dataset.f);
- return e.value.trim();
+const allFields=groups.flatMap(g=>g.fields);
+const byId=Object.fromEntries(allFields.map(f=>[f.id,f]));
+const values=Object.fromEntries(allFields.map(f=>[f.id,f.type==='toggle'?false:f.type==='multi'?[]:'']));
+const navGroups=[{id:'all',title:'All arguments',fields:allFields},...groups];
+const spellings=Object.fromEntries(allFields.filter(f=>f.aliases).map(f=>[f.id,f.aliases[0][0]]));
+let activeGroup='all',mode='site',copyTimer,latest='',lastErrors=[],searchQuery='';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+function unavailable(f){return (f.depends&&!values[f.depends])||(f.negate&&values[f.negate])}
+function filled(f){return !unavailable(f)&&(f.type==='toggle'?values[f.id]:f.type==='multi'?values[f.id].length>0:String(values[f.id]).trim()!=='')}
+function flagText(f){return '--'+f.id}
+function quotedSite(s){s=String(s);return /^[A-Za-z0-9_./:@%+,-]+$/.test(s)?s:'"'+s.replace(/(["\\])/g,'\\$1')+'"'}
+function quotedShell(s){s=String(s);return /^[A-Za-z0-9_./:@%+,-]+$/.test(s)?s:"'"+s.replace(/'/g,"'\\''")+"'"}
+function token(f,m){const prefix=flagText(f);if(f.type==='toggle')return spellings[f.id]||prefix;if(f.type==='multi')return prefix+'='+values[f.id].join(' ');const q=m==='cli'?quotedShell:quotedSite;return prefix+'='+q(String(values[f.id]).trim())}
+function humanCount(n){return n+' argument'+(n===1?'':'s')}
+function switchGroup(id,focus=false){activeGroup=id;if(id!=='all')searchQuery='';renderPanel();update();if(focus)$('tab-'+id).focus()}
+function renderNav(){const nav=$('tabs');for(const g of navGroups){const b=el('button','nav-btn');b.type='button';b.id='tab-'+g.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.append(el('span','',g.title),el('span','nav-count','0'));b.addEventListener('click',()=>switchGroup(g.id));b.addEventListener('keydown',e=>{const i=navGroups.indexOf(g);let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%navGroups.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+navGroups.length-1)%navGroups.length;if(e.key==='Home')n=0;if(e.key==='End')n=navGroups.length-1;if(n!==null){e.preventDefault();switchGroup(navGroups[n].id,true)}});nav.insertBefore(b,nav.lastElementChild)}}
+function filterArguments(){const q=searchQuery.trim().toLowerCase();let n=0;for(const g of groups){const section=$('section-'+g.id);if(!section)continue;let visible=0;for(const f of g.fields){const row=$('row-'+f.id);const match=!q||[g.title,f.id,f.label,f.desc,...(f.aliases||[]).flat(),...(f.options||[]).flat()].join(' ').toLowerCase().includes(q);row.hidden=!match;if(match){visible++;n++}if(f.caution){const warn=$('force-warning');if(warn)warn.hidden=!match||!values.force}}const ref=$('terminal-reference');if(g.id==='advanced'&&ref){const refMatch=!q||'terminal input proc-base-dir help -h output dataset'.includes(q);ref.hidden=!refMatch;if(refMatch)visible++}section.hidden=!visible}const empty=$('search-empty');if(empty)empty.hidden=n>0||!!($('terminal-reference')&&!$('terminal-reference').hidden);const result=$('search-count');if(result)result.textContent=n+' of '+allFields.length}
+function terminalReference(){const card=el('div','reference-card');card.id='terminal-reference';card.append(el('strong','','Terminal-only arguments'),el('code','','--proc-base-dir  ·  output folder'),el('code','','input  ·  recorded dataset paths'),el('code','','--help / -h  ·  show available arguments'));const b=el('button','','Open terminal mode');b.type='button';b.addEventListener('click',()=>{setMode('cli');$('output-card').scrollIntoView?.({behavior:'smooth',block:'start'})});card.append(b);return card}
+function renderPanel(){const p=$('panel');p.replaceChildren();p.setAttribute('aria-labelledby','tab-'+activeGroup);
+if(activeGroup==='all'){p.append(el('h2','','All arguments'),el('p','section-description','Browse every processing option, including alternate and legacy flag spellings.'));const tools=el('div','search-tools');const search=el('input');search.type='search';search.id='argument-search';search.placeholder='Search arguments or settings…';search.setAttribute('aria-label','Search all arguments');search.value=searchQuery;search.addEventListener('input',()=>{searchQuery=search.value;filterArguments()});const tally=el('span','hint');tally.id='search-count';tools.append(search,tally);p.append(tools);for(const g of groups){const section=el('section','all-section');section.id='section-'+g.id;section.append(el('h3','',g.title),el('p','section-description',g.desc),buildFields(g));if(g.id==='advanced')section.append(terminalReference());p.append(section)}const empty=el('p','search-empty','No matching arguments. Try a different name or flag.');empty.id='search-empty';empty.hidden=true;p.append(empty);filterArguments()}
+else{const g=groups.find(x=>x.id===activeGroup);p.append(el('h2','',g.title),el('p','section-description',g.desc),buildFields(g));if(g.id==='advanced')p.append(terminalReference())}}
+function buildFields(g){const fields=el('div','fields');for(const f of g.fields){const row=el('div','field'+(f.type==='toggle'?' toggle-field':f.type==='multi'||f.type==='text'?' stacked':''));row.id='row-'+f.id;const details=el('div');const label=el(f.type==='multi'?'span':'label','field-label',f.label);if(f.type!=='multi')label.htmlFor='field-'+f.id;details.append(label,el('code','flag',f.aliases?f.aliases.map(a=>a[0]).join(' / '):flagText(f)),el('div','description',f.desc));const c=el('div','control');let input;
+if(f.type==='toggle'){const sw=el('label','switch');input=el('input');input.type='checkbox';input.id='field-'+f.id;input.checked=values[f.id];input.addEventListener('change',()=>{values[f.id]=input.checked;update()});sw.append(input,el('span','track'));c.append(sw)}
+else if(f.type==='multi'){const formats=el('div','formats');formats.setAttribute('aria-label','Cloud export formats');formats.setAttribute('role','group');for(const o of f.options){const chip=el('label','check-chip');const cb=el('input');cb.type='checkbox';cb.value=o;cb.checked=values[f.id].includes(o);cb.addEventListener('change',()=>{const set=new Set(values[f.id]);cb.checked?set.add(o):set.delete(o);values[f.id]=f.options.filter(x=>set.has(x));update()});chip.append(cb,el('span','',o.toUpperCase()));formats.append(chip)}c.append(formats)}
+else if(f.type==='select'){input=el('select');input.id='field-'+f.id;const def=el('option','','Use default');def.value='';input.append(def);for(const [val,display] of f.options){const o=el('option','',display);o.value=val;input.append(o)}input.value=values[f.id];input.addEventListener('change',()=>{values[f.id]=input.value;update()});c.append(input)}
+else{input=el('input');input.type=f.type;input.id='field-'+f.id;input.value=values[f.id];input.placeholder=f.placeholder||'';input.autocomplete='off';if(f.type==='text')input.spellcheck=false;else{input.step=f.integer?'1':'any';if(f.min!==undefined)input.min=f.min;if(f.max!==undefined)input.max=f.max}input.addEventListener('input',()=>{values[f.id]=input.value;update()});c.append(input)}
+if(f.unit)c.append(el('div','hint',f.unit));const error=el('div','error');error.id='err-'+f.id;c.append(error);if(input)input.setAttribute('aria-describedby','err-'+f.id);row.append(details,c);if(f.aliases){const a=el('div','alias-picker');a.id='alias-'+f.id;a.hidden=!values[f.id];const l=el('label','','Argument spelling');l.htmlFor='spell-'+f.id;const sel=el('select');sel.id='spell-'+f.id;for(const [val,name] of f.aliases){const opt=el('option','',name);opt.value=val;sel.append(opt)}sel.value=spellings[f.id];sel.addEventListener('change',()=>{spellings[f.id]=sel.value;update()});a.append(l,sel);row.append(a)}fields.append(row);if(f.caution){const warn=el('div','notice');warn.id='force-warning';warn.hidden=!values.force;warn.textContent='Overwrite is enabled. Existing processed outputs may be replaced. Verify the target datasets before processing.';fields.append(warn)}}return fields}
+function validate(){const issues=[];function add(id,msg){issues.push({id,msg})}for(const f of allFields){if(unavailable(f))continue;const current=$('field-'+f.id);if(f.type==='number'&&current?.validity?.badInput)add(f.id,f.label+': enter a valid number.');if(!filled(f)||f.type!=='number')continue;const n=Number(values[f.id]);if(!Number.isFinite(n))add(f.id,f.label+': enter a valid number.');else if(f.min!==undefined&&n<f.min)add(f.id,f.label+': minimum is '+f.min+'.');else if(f.max!==undefined&&n>f.max)add(f.id,f.label+': maximum is '+f.max+'.');else if(f.integer&&!Number.isInteger(n))add(f.id,f.label+': use a whole number.')}
+const number=id=>Number(values[id]);if(filled(byId['start-time'])&&filled(byId['stop-time'])&&number('start-time')>=number('stop-time'))add('stop-time','Stop time must be later than start time.');
+if(filled(byId['min-laser-range'])&&filled(byId['max-laser-range'])&&number('min-laser-range')>=number('max-laser-range'))add('max-laser-range','Maximum range must exceed minimum range.');
+if(mode==='cli'&&$('terminal-action').value==='process'){if(!$('outdir').value.trim())add('outdir','Enter the output base directory.');if(!$('datasets').value.split(/\r?\n/).some(v=>v.trim()))add('datasets','Enter at least one input dataset.')}
+return issues}
+function update(){const active=allFields.filter(filled);const helpMode=mode==='cli'&&$('terminal-action').value!=='process';let issues=helpMode?[]:validate();lastErrors=issues;for(const g of navGroups){const b=$('tab-'+g.id),n=g.fields.filter(filled).length;b.setAttribute('aria-selected',String(g.id===activeGroup));b.tabIndex=g.id===activeGroup?0:-1;const badge=b.querySelector('.nav-count');badge.textContent=n;badge.classList.toggle('active',n>0)}
+for(const f of allFields){const row=$('row-'+f.id);if(!row)continue;const dis=!!unavailable(f);row.classList.toggle('disabled-field',dis);if(f.aliases)$('alias-'+f.id).hidden=!values[f.id];for(const control of row.querySelectorAll('input,select'))control.disabled=dis;const err=issues.filter(e=>e.id===f.id).map(e=>e.msg).join(' ');$('err-'+f.id).textContent=err;row.classList.toggle('invalid',!!err);const input=$('field-'+f.id);if(input)input.setAttribute('aria-invalid',String(!!err))}
+if($('force-warning'))$('force-warning').hidden=!values.force||!!$('row-force')?.hidden;
+$('terminal-paths').hidden=helpMode;
+$('count').textContent=humanCount(helpMode?1:active.length);$('mobile-count').textContent=humanCount(helpMode?1:active.length);
+const args=active.map(f=>token(f,mode));let command=args.join(' ');if(mode==='cli'){const dir=$('outdir').value.trim(),datasets=$('datasets').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);command=['navvis-postprocessing',...args,...(dir?['--proc-base-dir='+quotedShell(dir)]:[]),...datasets.map(quotedShell)].join(' ')}
+if(helpMode)command='navvis-postprocessing '+$('terminal-action').value;latest=command;const empty=!command;$('command').textContent=empty?'Select an option to build your arguments.':command;$('command').classList.toggle('empty',empty);$('command-state').textContent=issues.length?'Review settings':empty?'Ready to configure':'Ready to copy';
+$('errors').hidden=!issues.length;$('errors').replaceChildren();if(issues.length){const ul=el('ul');for(const issue of issues)ul.append(el('li','',issue.msg));$('errors').append(ul)}
+const ready=!empty&&!issues.length;$('copy').disabled=$('mobile-copy').disabled=!ready;
+const list=$('active-list');list.replaceChildren();if(helpMode){list.append(el('span','active-placeholder','Help command only. Your processing selections are preserved.'));return}if(!active.length)list.append(el('span','active-placeholder','No overrides selected.'));for(const f of active){const item=el('div','active-item');const t=el('span','',token(f,mode));t.title=token(f,mode);const remove=el('button','','×');remove.type='button';remove.setAttribute('aria-label','Remove '+f.label);remove.addEventListener('click',()=>{values[f.id]=f.type==='toggle'?false:f.type==='multi'?[]:'';renderPanel();update()});item.append(t,remove);list.append(item)}
 }
-function active(s){
- if(s.sc&&$('scn').value&&!s.sc.includes($('scn').value))return false;
- if(!s.dep)return true;
- const d=S.find(x=>x.k===s.dep[0]);
- return val(d)===!!s.dep[1];
-}
-function clean(p){
- p=p.trim().replace(/^["']+|["']+$/g,'');
- const m=p.match(/^\\\\(?:wsl\$|wsl\.localhost)\\[^\\]+\\?(.*)$/i);
- if(m)p='/'+m[1].replace(/\\/g,'/');
- return p.replace(/(.)[\\\/]+$/,'$1');
-}
-function suggestProc(){
- const first=$('inp').value.split('\n').map(x=>x.trim()).filter(Boolean)[0];
- if(!first)return '';
- const c=clean(first),m=c.match(/^(.*?)[\\\/]datasets_rec(?:[\\\/]|$)/i);
- return m?m[1]+(c.includes('\\')?'\\':'/')+'datasets_proc':'';
-}
-function toWsl(p){
- return p.replace(/^([A-Za-z]):[\\\/]/,(m,d)=>'/mnt/'+d.toLowerCase()+'/').replace(/\\/g,'/');
-}
-function q(s){return /^[A-Za-z0-9_@%+=:,.\/*-]+$/.test(s)?s:"'"+s.replace(/'/g,"'\\''")+"'"}
-
-let cmd='';
-function build(){
- const inc=$('defs').checked,ml=$('ml').checked,warn=[];let nc=0;
- const P=p=>{if(/^(["']?[A-Za-z]:[\\\/]|["']?\\\\)/.test(p.trim()))nc++;return toWsl(clean(p))};
- const parts=[];
- const pb=$('proc').value.trim();
- parts.push('--proc-base-dir='+q(pb?P(pb):'/path/to/datasets_proc'));
- const lines=$('inp').value.split('\n').map(x=>x.trim()).filter(Boolean);
- if(!lines.length){parts.push('<input>');warn.push('Add at least one dataset path.')}
- else lines.forEach(l=>parts.push(q(P(l))));
- let fmt=null;
- for(const s of S){
-  const f=$('f_'+s.k),on=active(s);
-  f.dataset.off=on?'':'1';
-  [...f.querySelectorAll('input,select')].forEach(i=>i.disabled=!on);
-  if(!on)continue;
-  const v=val(s),flag='--'+s.k;
-  if(s.t==='bool'){if(v)parts.push(flag)}
-  else if(s.t==='multi'){
-   const diff=v.join()!==s.def.join();
-   if(!v.length)warn.push('Pick at least one output format.');
-   else if(diff||inc)fmt=flag+' '+v.join(' ');
-  }
-  else if(v)parts.push(flag+'='+q(s.t==='path'?P(v):v));
-  else if(inc&&s.def)parts.push(flag+'='+s.def);
- }
- if(fmt)parts.push(fmt);
- const num=k=>{const v=val(S.find(s=>s.k===k));return v===''?null:Number(v)};
- const r=num('res');
- if(r!==null&&!(r>=0.005&&r<=0.2))warn.push('Resolution should be between 0.005 and 0.2 m.');
- for(const k of['start-time','stop-time','max-laser-range','min-laser-range','coloring-max-view-distance']){
-  const n=num(k);if(n!==null&&(isNaN(n)||n<0))warn.push(k+' must be a positive number.');
- }
- const a=num('start-time'),b=num('stop-time');
- if(a!==null&&b!==null&&b<=a)warn.push('Stop time is not after start time.');
- if(lines.length>1&&(a!==null||b!==null))warn.push('Start and stop time apply to every dataset in the list.');
- const mn=num('min-laser-range'),mx=num('max-laser-range');
- if(mn!==null&&mx!==null&&mn>=mx)warn.push('Minimum range should be smaller than maximum range.');
- const t=val(S.find(s=>s.k==='num-threads-panos'));
- if(t!==''&&!/^[1-9]\d*$/.test(t))warn.push('Parallel panoramas must be a whole number of 1 or more.');
- const g=k=>val(S.find(s=>s.k===k));
- if(lines.some(l=>/^\/mnt\/[a-z]\//.test(toWsl(clean(l)))))warn.push('Datasets on /mnt/c are read through Windows and can be much slower. Copying them into the Linux filesystem first usually helps.');
- if(g('force'))warn.push('--force overwrites existing output for these datasets.');
- $('cnote').textContent=nc?nc+' Windows path'+(nc>1?'s':'')+' converted to WSL format.':'';
- const sg=suggestProc();
- $('sug').hidden=!sg||sg===clean($('proc').value);$('sugb').textContent='Use '+sg;$('sug').dataset.v=sg;
- const sm=[lines.length?lines.length+' dataset'+(lines.length>1?'s':''):'No datasets yet'];
- if($('scn').value)sm.push($('scn').selectedOptions[0].text);
- sm.push('resolution '+(g('res')||'0.01')+' m');
- sm.push(g('no-pano')?'no panoramas':'with panoramas');
- sm.push(g('cloud-format').join(' + ').toUpperCase()||'no format');
- if(g('preset')&&active(S.find(s=>s.k==='preset')))sm.push('preset '+g('preset'));
- if(g('force'))sm.push('overwrites existing output');
- $('sum').textContent=sm.join(' · ');
- cmd='navvis-postprocessing'+(ml?' \\\n  ':' ')+parts.join(ml?' \\\n  ':' ');
- $('out').textContent=cmd;
- $('warn').innerHTML=warn.map(w=>'<li>'+w.replace(/</g,'&lt;')+'</li>').join('');
- save();
-}
-
-async function copy(){
- let ok=false;
- try{await navigator.clipboard.writeText(cmd);ok=true}catch(e){}
- if(!ok){try{const t=document.createElement('textarea');t.value=cmd;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
- const b=$('copy');b.textContent=ok?'Copied':'Select the command and copy it';
- setTimeout(()=>b.textContent='Copy command',1800);
-}
-
-/* state + saved setups (per-viewer convenience, guarded) */
-function getState(){
- const st={inp:$('inp').value,proc:$('proc').value,scn:$('scn').value,ml:$('ml').checked,defs:$('defs').checked,o:{}};
- S.forEach(s=>st.o[s.k]=val(s));return st;
-}
-function setState(st){
- $('inp').value=st.inp||'';$('proc').value=st.proc||'';
- $('scn').value=st.scn||'';$('ml').checked=st.ml!==false;$('defs').checked=!!st.defs;
- S.forEach(s=>{
-  const e=$('o_'+s.k),v=(st.o||{})[s.k];
-  if(s.t==='bool')e.checked=!!v;
-  else if(s.t==='multi')e.querySelectorAll('input').forEach(i=>i.checked=Array.isArray(v)?v.includes(i.dataset.f):s.def.includes(i.dataset.f));
-  else e.value=v||'';
- });
-}
-const K='navvis-builder';
-function store(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
-function load(k,d){try{const r=localStorage.getItem(K+k);return r?JSON.parse(r):d}catch(e){return d}}
-function save(){store(':draft',getState())}
-function lists(){
- const p=load(':presets',{}),sel=$('plist');
- sel.innerHTML=Object.keys(p).length?Object.keys(p).map(n=>'<option>'+n.replace(/</g,'&lt;')+'</option>').join(''):'<option value="">No saved setups</option>';
-}
-$('psave').onclick=()=>{const n=$('pname').value.trim();if(!n)return;const p=load(':presets',{});p[n]=getState();store(':presets',p);lists();$('plist').value=n;$('pname').value=''};
-$('pload').onclick=()=>{const p=load(':presets',{}),n=$('plist').value;if(p[n]){setState(p[n]);build()}};
-$('pdel').onclick=()=>{const p=load(':presets',{}),n=$('plist').value;if(n in p){delete p[n];store(':presets',p);lists()}};
-$('reset').onclick=()=>{setState({});build()};
-const SC={
- 'Quick preview':{'no-pano':true,res:'0.05','image-preset':'fast'},
- 'Standard indoor':{},
- 'Outdoor':{preset:'outdoors',res:'0.02'},
- 'Final delivery':{'cloud-format':['las','e57']}
-};
-$('scbtn').innerHTML=Object.keys(SC).map(n=>'<button type="button" class="s" data-n="'+n+'">'+n+'</button>').join('');
-$('scbtn').onclick=e=>{const n=e.target.dataset.n;if(n){setState({...getState(),o:SC[n]});build()}};
-$('sugb').onclick=()=>{$('proc').value=$('sug').dataset.v;build()};
-$('copy').onclick=copy;
-document.addEventListener('input',build);
-document.addEventListener('change',build);
-setState(load(':draft',{}));lists();build();
+function setMode(m){mode=m;$('mode-site').setAttribute('aria-pressed',String(m==='site'));$('mode-cli').setAttribute('aria-pressed',String(m==='cli'));$('terminal-inputs').hidden=m==='site';$('command-label').textContent=m==='site'?'CUSTOM ARGUMENTS':'LINUX TERMINAL COMMAND';$('copy').textContent=$('mobile-copy').textContent=m==='site'?'Copy arguments':'Copy command';$('copy-status').textContent='';$('instructions').innerHTML=m==='site'?'<strong>How to use</strong><p>In SiteMaker, open <b>Settings → Advanced Settings → Custom arguments (advanced)</b>. Paste the generated arguments and press Enter.</p><small>Custom arguments take precedence over conflicting checkbox settings.</small>':'<strong>How to use</strong><p>Enter your output folder and recorded dataset path(s). Copy the generated command into the terminal on the SiteMaker processing workstation.</p><small>Check your installed version with <code>navvis-postprocessing --help</code> before processing. The command is not executed by this utility.</small>';update()}
+async function copyOutput(){if(!latest||lastErrors.length)return;let done=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(latest);done=true}}catch(e){}if(!done){const t=el('textarea');t.value=latest;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-10000px';document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);try{done=document.execCommand('copy')}catch(e){}t.remove()}clearTimeout(copyTimer);$('copy-status').textContent=done?'Copied to clipboard.':'Copy failed. Select the generated text and copy manually.';if(done){const prev=mode==='site'?'Copy arguments':'Copy command';$('copy').textContent=$('mobile-copy').textContent='Copied ✓';copyTimer=setTimeout(()=>{$('copy').textContent=$('mobile-copy').textContent=mode==='site'?'Copy arguments':'Copy command';$('copy-status').textContent=''},1800)}else if(window.innerWidth<=780)$('output-card').scrollIntoView({behavior:'smooth',block:'start'})}
+$('terminal-action').addEventListener('change',update);$('mode-site').addEventListener('click',()=>setMode('site'));$('mode-cli').addEventListener('click',()=>setMode('cli'));$('outdir').addEventListener('input',update);$('datasets').addEventListener('input',update);$('copy').addEventListener('click',copyOutput);$('mobile-copy').addEventListener('click',copyOutput);
+$('reset').addEventListener('click',()=>{for(const f of allFields)values[f.id]=f.type==='toggle'?false:f.type==='multi'?[]:'';$('outdir').value='';$('datasets').value='';$('terminal-action').value='process';for(const f of allFields.filter(f=>f.aliases))spellings[f.id]=f.aliases[0][0];searchQuery='';$('copy-status').textContent='';renderPanel();update()});
+$('terminal-action').value='process';renderNav();renderPanel();update();
 </script>
 </body>
 </html>
